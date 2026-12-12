@@ -8825,6 +8825,44 @@ consume_world = {
 	}
 }
 
+# Turns the scoped planet into a tomb world after Armageddon/Pox bombardment.
+# BOMBARDER = bombarding country
+armageddon_bombardment_tomb_world_effect = {
+	owner = {
+		if = {
+			limit = {
+				owner = {
+					is_at_war_with = $BOMBARDER$
+				}
+			}
+			add_static_war_exhaustion = {
+				attacker = $BOMBARDER$
+				location = root
+				value_for_planet_destruction = 0.5
+			}
+		}
+		if = {
+			limit = {
+				NAND = {
+					has_origin = origin_progenitor_hive
+					root = { is_capital = yes }
+				}
+			}
+			country_event = { id = action.82 }
+		}
+		else = {
+			country_event = { id = origin.3265 }
+		}
+	}
+	$BOMBARDER$ = { country_event = { id = action.83 } }
+	change_pc = pc_nuked
+	set_planet_flag = nuked_planet_anomalies_disabled
+	remove_all_buildings = yes
+	reroll_deposits = yes
+	tomb_world_modifier_cleanup = yes
+	set_carrier_flag = armageddon_nuked
+}
+
 # Removes all life-related planet modifiers when nuking a planet.
 tomb_world_modifier_cleanup = {
 	remove_modifier = "natural_beauty"
